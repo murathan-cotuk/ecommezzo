@@ -18,7 +18,6 @@ export default function Footer() {
         ))}
       </nav>
       <p className="legal-links"><span>© {new Date().getFullYear()} Ecommezzo</span><Link href="/impressum">Impressum</Link><Link href="/datenschutz">Datenschutz</Link></p>
-      <p className="credit">„helia“ ist ein Gestaltungsbeispiel, kein Kundenprojekt. Fotos darin: Liubava Fedoryshyn, YU Carla, ESMA, Jocelyn Morales, Lisa Amann, Krisztian Tabori, syahmi syahir und Lunyon auf Unsplash.</p>
     </footer>
   );
 }
