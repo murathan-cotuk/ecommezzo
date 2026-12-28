@@ -1,23 +1,22 @@
-import Banner from "../components/Banner";
-import Navbar from '../components/Navbar'; // Navbar bileşenini doğru yoldan import edin / Import the Navbar component from the correct path
-import Footer from "../components/Footer";
-import { Roboto } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
+import Header from "../components/site/Header";
+import Footer from "../components/site/Footer";
 import "./globals.css";
-import ScrollToTop from "../components/ScrollToTop";
-import Loader from "../components/Loader";
+import "./site.css";
 import StyledComponentsRegistry from '../lib/registry';
 import GoogleSearchConsole from '../components/GoogleSearchConsole';
 import { generateStructuredData } from '../lib/seo';
 
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["100", "300", "400", "500", "700", "900"],
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
 });
 
 
 export const metadata = {
+  metadataBase: new URL("https://ecommezzo.com"),
   title: "Effiziente E-Commerce Systeme & Marketplace Lösungen für Ihr Business | ecommezzo",
   description: "Professionelle E-Commerce Lösungen, Digital Marketing und Web Design für nachhaltiges Business-Wachstum. Shopify Experts mit über 5 Jahren Erfahrung.",
   keywords: "E-Commerce, Shopify, Digital Marketing, Web Design, Online Shop, Marketplace, Business Lösungen, Google Analytics, SEO, Conversion Optimierung",
@@ -63,7 +62,7 @@ export const metadata = {
     images: ["https://ecommezzo.com/Ecommezzo-Logo.png"],
   },
   alternates: {
-    canonical: "https://ecommezzo.com",
+    canonical: "./",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION_CODE,
@@ -72,7 +71,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/Ecommezzo-Logo.png" />
         <link rel="shortcut icon" href="/Ecommezzo-Logo.png" />
@@ -99,14 +98,10 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${roboto.variable} antialiased`} suppressHydrationWarning>
+      <body className={`${bricolage.variable} antialiased`} suppressHydrationWarning>
         <StyledComponentsRegistry>
-          {/* <SplashScreen /> */}
-          {/*<Banner />*/}
-          <Navbar />
+          <Header />
           {children}
-          <ScrollToTop />
-          <Loader />
           <Footer />
         </StyledComponentsRegistry>
         

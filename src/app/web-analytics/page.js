@@ -1,17 +1,20 @@
-import NewsletterSignup from '../../components/NewsletterSignup';
+import { Hero, Page, Rise, Sunrise } from '../../components/site/Blocks';
+
+export const metadata = {
+  title: 'Web Analytics für Onlineshops | ecommezzo',
+  description: 'Tracking, Auswertung und verständliche Berichte: Wir zeigen Ihnen, was auf Ihrer Website passiert und was Umsatz bringt.',
+};
 
 export default function WebAnalytics() {
-    return (
-      <div>
-        <section className="w-full h-[300px] bg-gradient-to-t from-cyan-950 to-gray-950 text-white flex flex-col items-center justify-center text-center px-6">
-        <h1 className="text-5xl font-bold mt-20">Web Analytics
-        </h1>
-      </section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-gray-600 dark:text-gray-300">Web sitenizin performansını analiz edin.</p>
-        </div>
-        
-        <NewsletterSignup />
-      </div>
-    );
-  }
+  return (
+    <Page>
+      <Hero title="Web Analytics" text="Verstehen Sie, was Besucher auf Ihrer Website tun und was davon Umsatz bringt." />
+      <Rise title="Aus Daten werden Entscheidungen" items={[
+        { heading: 'Einrichtung', text: 'Google Analytics 4 und Search Console, sauber konfiguriert und mit Einwilligung.' },
+        { heading: 'Auswertung', text: 'Welche Kanäle, Seiten und Produkte tragen zum Umsatz bei?' },
+        { heading: 'Verbesserung', text: 'Aus den Erkenntnissen entstehen konkrete Tests und Änderungen.' },
+      ]} />
+      <Sunrise title="Was sagen Ihre Zahlen?" />
+    </Page>
+  );
+}
