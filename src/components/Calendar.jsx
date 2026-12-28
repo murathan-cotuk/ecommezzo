@@ -198,7 +198,7 @@ export default function Calendar({ onTimeSelect, onClose }) {
         <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden my-4 md:my-0">
           <div className="flex items-center justify-center h-96">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-500 mx-auto mb-4"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#ff6b2c] mx-auto mb-4"></div>
               <p className="text-gray-600">Kalender wird geladen...</p>
             </div>
           </div>
@@ -219,7 +219,7 @@ export default function Calendar({ onTimeSelect, onClose }) {
         className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[98vh] md:max-h-[90vh] overflow-hidden my-1 md:my-0"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white p-4 md:p-6">
+        <div className="bg-[#210d12] text-white p-4 md:p-6">
           <div className="flex justify-between items-center">
             <h2 className="text-xl md:text-2xl font-bold">Termin Buchen</h2>
             <button
@@ -231,7 +231,7 @@ export default function Calendar({ onTimeSelect, onClose }) {
               </svg>
             </button>
           </div>
-          <p className="text-cyan-100 mt-1 md:mt-2 text-sm md:text-base">Wählen Sie ein Datum und eine Uhrzeit</p>
+          <p className="text-[#eadadd] mt-1 md:mt-2 text-sm md:text-base">Wählen Sie ein Datum und eine Uhrzeit</p>
         </div>
 
         <AnimatePresence mode="wait">
@@ -296,13 +296,13 @@ export default function Calendar({ onTimeSelect, onClose }) {
                     disabled={isPastDate}
                     className={`h-6 md:h-12 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 ${
                       isSelected
-                        ? 'bg-cyan-500 text-white'
+                        ? 'bg-[#ff6b2c] text-[#210d12]'
                         : isPastDate
                         ? 'text-gray-300 cursor-not-allowed'
                         : hasAvailableSlots
-                        ? 'hover:bg-cyan-100 text-gray-800'
+                        ? 'hover:bg-[#bfe8cf] text-gray-800'
                         : 'text-gray-400 cursor-not-allowed'
-                    } ${isToday(day) ? 'ring-2 ring-cyan-300' : ''}`}
+                    } ${isToday(day) ? 'ring-2 ring-[#ff6b2c]' : ''}`}
                   >
                     {day.getDate()}
                   </button>
@@ -318,14 +318,14 @@ export default function Calendar({ onTimeSelect, onClose }) {
                     <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-4">
                       Ausgewähltes Datum
                     </h3>
-                    <div className="bg-cyan-50 rounded-lg p-4 mb-4">
-                      <p className="text-lg md:text-xl font-bold text-cyan-700">
+                    <div className="bg-[#bfe8cf] rounded-lg p-4 mb-4">
+                      <p className="text-lg md:text-xl font-bold text-[#210d12]">
                         {formatDate(selectedDate)}
                       </p>
                     </div>
                     <button
                       onClick={() => setShowTimeSelection(true)}
-                      className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-cyan-600 hover:to-blue-700 transition-all duration-300"
+                      className="w-full bg-[#210d12] text-white py-3 px-6 rounded-lg font-semibold hover:bg-[#54253a] transition-all duration-300"
                     >
                       Uhrzeit wählen
                     </button>
@@ -379,8 +379,8 @@ export default function Calendar({ onTimeSelect, onClose }) {
                         onClick={() => handleTimeSelect(time)}
                         className={`p-3 md:p-4 rounded-lg border-2 transition-all duration-200 text-sm md:text-base font-medium ${
                           selectedTime === time
-                            ? 'border-cyan-500 bg-cyan-50 text-cyan-700'
-                            : 'border-gray-200 hover:border-cyan-300 hover:bg-gray-50 text-gray-800'
+                            ? 'border-[#ff6b2c] bg-[#bfe8cf] text-[#210d12]'
+                            : 'border-gray-200 hover:border-[#ff6b2c] hover:bg-gray-50 text-gray-800'
                         }`}
                       >
                         {time}
@@ -401,7 +401,7 @@ export default function Calendar({ onTimeSelect, onClose }) {
                     
                     <button
                       onClick={handleConfirm}
-                      className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-3 px-6 rounded-lg text-base md:text-lg font-semibold hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105"
+                      className="w-full bg-[#210d12] text-white py-3 px-6 rounded-lg text-base md:text-lg font-semibold hover:bg-[#54253a] transition-all duration-300 transform hover:scale-105"
                     >
                       Termin Bestätigen
                     </button>
